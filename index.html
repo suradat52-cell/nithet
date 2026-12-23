@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="จองวันนิเทศการสอน">
+  <meta property="og:description" content="เลือกชื่อ ใส่รหัส แล้วแตะคาบที่ต้องการ">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จองวันนิเทศการสอน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#F2F4F7;--card:#fff;--tx:#16202E;--sub:#5B6778;--ln:#DDE2EA;--pri:#1B3F8F;--pri2:#E8EEFB;--ok:#0B6B3A;--ok2:#DDF3E6;--red:#A3231A;--red2:#FDE4E1;--or:#8F3F00;--or2:#FFE7D6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Sarabun,"Leelawadee UI",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #7FA0E8;outline-offset:2px}
+.top{background:var(--pri);color:#fff}
+.topin{max-width:960px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.ttl{flex:1;min-width:0;line-height:1.3}.ttl b{display:block;font-size:17px}.ttl span{display:block;font-size:13px;color:#D5DFF5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#topbtns{display:flex;gap:6px;flex:none}
+#topbtns button{min-height:44px;min-width:44px;border:1px solid #5F7DBF;background:transparent;color:#fff;border-radius:10px;padding:0 10px;font-size:14px}
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ln);display:flex;justify-content:center}
+.tabs button{flex:1;max-width:190px;min-height:48px;border:0;background:none;color:var(--sub);font-weight:600;border-bottom:3px solid transparent;padding:0 2px;font-size:15px}
+.tabs button.on{color:var(--pri);border-color:var(--pri)}
+main{max-width:1040px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2,.card h3{margin:0 0 8px;font-size:17px;line-height:1.4}
+h2.sec{font-size:17px;margin:18px 2px 8px}
+.ok{background:var(--ok2);border-color:#A9DDBF}.ok h2{color:var(--ok)}
+.warn{background:var(--or2);border-color:#F3C29F}.warn h2{color:var(--or)}
+.bad{background:var(--red2);border-color:#F3B6AF}.bad h2{color:var(--red)}
+.big{font-size:20px;font-weight:700;line-height:1.4}
+.mut{color:var(--sub);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ln);background:#fff;font-weight:600;color:var(--pri)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.red{color:var(--red);border-color:#E7B4AE}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.wide{width:100%}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+.in{width:100%;min-height:48px;border:1px solid #B9C2D0;border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
+.pinin{letter-spacing:.35em;text-align:center;font-size:24px;font-weight:700}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px}.chk input{width:22px;height:22px}
+.seg{display:flex;background:#E4E8EF;border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;min-height:44px;border:0;background:none;border-radius:9px;font-weight:600;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px #0002}
+.login{max-width:420px;margin:12px auto}
+.day{padding:12px 14px}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.tag{flex:none;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;background:var(--pri2);color:var(--pri)}
+.tag.full{background:#E4E8EF;color:var(--sub)}.tag.g{background:var(--ok2);color:var(--ok)}.tag.r{background:var(--red2);color:var(--red)}.tag.o{background:var(--or2);color:var(--or)}
+.ps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:10px}
+.p{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;border:1.5px solid #9DB4E6;background:#fff;border-radius:11px;padding:7px 10px;width:100%}
+.p .n{flex:none;width:36px;height:36px;border-radius:9px;background:var(--pri2);color:var(--pri);font-weight:700;display:grid;place-items:center;font-size:18px}
+.p .d{flex:1;min-width:0;line-height:1.35}.p .d b{display:block;font-weight:600;overflow-wrap:anywhere}.p .d small{color:var(--sub);font-size:13px}
+.p .a{flex:none;color:var(--pri);font-weight:700;font-size:14px}
+.p:disabled{border-color:var(--ln);background:#F6F7F9;cursor:default}.p:disabled .n{background:#E4E8EF;color:var(--sub)}.p:disabled .d b,.p:disabled .a{color:var(--sub);font-weight:500}
+.ps.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mini .p{flex-direction:column;justify-content:center;gap:0;padding:6px 2px;text-align:center;line-height:1.3}.mini .p b{color:var(--pri)}.mini .p small{font-size:12.5px;color:var(--sub)}.mini .p:disabled b{color:var(--sub);font-weight:500}
+.p.me{border-color:var(--ok);background:var(--ok2)}.p.me .n{background:var(--ok);color:#fff}.p.me .a,.p.me .d b{color:var(--ok)}
+.bk{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-top:1px solid var(--ln);background:none;text-align:left;padding:7px 0}
+.bk:first-of-type{margin-top:8px}.bk .d{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}.bk .d small{display:block;color:var(--sub);font-size:13px}
+.bk .k{flex:none;font-weight:700;color:var(--pri);width:52px}.bk .a{flex:none;color:var(--pri);font-weight:600;font-size:14px}
+.bar{height:12px;border-radius:9px;background:#E4E8EF;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:22px;border:1px solid #E7B4AE;background:#fff;color:var(--red);padding:4px 14px;font-weight:600}
+.ex{border:1px solid var(--ln);border-radius:11px;padding:10px 12px;background:#fff;margin-top:8px}
+.fold{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--ln);border-radius:12px;background:#fff;padding:8px 14px;font-weight:700;margin-bottom:10px;text-align:left}
+.pc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pc button{min-width:44px;min-height:44px;flex:1;border-radius:9px;border:1px solid var(--ln);background:#fff;font-weight:600}
+.pc button.x{background:repeating-linear-gradient(135deg,#E4E8EF 0 6px,#F3F5F8 6px 12px);color:var(--sub);text-decoration:line-through}
+.les{display:grid;grid-template-columns:34px minmax(0,1.7fr) minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}.les b{text-align:center}.les .in{padding:6px 8px;min-height:46px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
+.empty{text-align:center;color:var(--sub);padding:28px 10px}
+.modal{position:fixed;inset:0;background:#0F1A2E99;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 8px;font-size:19px}.sheet .row .btn{flex:1}
+.opt{display:flex;gap:10px;align-items:center;min-height:52px;border:1.5px solid var(--ln);border-radius:11px;padding:8px 12px;margin-top:8px;width:100%;background:#fff;text-align:left}
+.opt.on{border-color:var(--pri);background:var(--pri2)}
+.busy{position:fixed;inset:0;z-index:60;background:#ffffff88;display:grid;place-items:center}.busy div{background:var(--tx);color:#fff;border-radius:12px;padding:14px 22px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tx);color:#fff;border-radius:12px;padding:12px 18px;z-index:70;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;width:max-content}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.err{background:var(--red)}
+.wk{padding:12px 8px}.wk h3{padding:0 4px}.wk h3 .mut{font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 4px 10px;font-size:14px;color:var(--sub)}.legend i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px}
+.l1{background:#DCE8FF;border:1.5px solid #6F93E0}.l2{background:var(--ok)}.l3{background:#E9ECF1;border:1.5px solid #CDD4DF}
+.dc1{background:#FFF3C4;color:#5C4600}.dc2{background:#FFE0EC;color:#861B4A}.dc3{background:#DDF3E0;color:#1B5A2C}.dc4{background:#FFE5CF;color:#803A00}.dc5{background:#DCEBFF;color:#1A4687}
+.tt{display:grid;gap:4px;grid-template-columns:38px repeat(5,minmax(0,1fr))}
+.corner{grid-area:1/1}
+.ph{grid-column:1;grid-row:calc(var(--p) + 1);display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EEF1F6;border-radius:8px;line-height:1.15;min-width:0}.ph b{font-size:16px}.ph small{font-size:10.5px;color:var(--sub);text-align:center}
+.dhd{grid-row:1;grid-column:calc(var(--d) + 1);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;padding:5px 1px;line-height:1.25;font-size:12px;min-width:0;text-align:center}.dhd b{font-size:15px}.dhd em{font-style:normal;font-size:11.5px;font-weight:700;background:#ffffffb8;border-radius:9px;padding:0 6px;margin-top:2px}.dhd em.full{background:#5B6778;color:#fff}.dhd.off{background:#F3F5F8}.dhd .lg{display:none}
+.lunch{grid-column:1/-1;grid-row:7;background:#F6F7F9;border-radius:8px;text-align:center;color:var(--sub);font-size:12px;line-height:22px}
+.c{grid-column:calc(var(--d) + 1);grid-row:calc(var(--p) + 1);min-height:60px;min-width:0;border-radius:8px;border:1.5px solid transparent;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;overflow:hidden}
+.c b{font-size:12px;font-weight:600;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.c small{font-size:12px}.c em{font-style:normal;font-size:11px;font-weight:700}
+.c.no{background:#FAFBFC}.c.off{background:#F3F5F8;color:#6B7687}.c.off b{font-weight:400;font-size:11px}
+.c.go{background:#E6EEFF;border-color:#6F93E0;color:var(--pri)}.c.go:active{background:#C9DAFF}.c.go:disabled{cursor:default;border-style:dashed}
+.c.x{background:#E9ECF1;border-color:#CDD4DF;color:#566173}.c.me{background:var(--ok);color:#fff}
+@media(hover:hover){.c.go:not(:disabled):hover{background:var(--pri);color:#fff}}
+.mini{display:block;min-height:44px;width:100%;max-width:110px;border:1px solid #9DB4E6;background:#fff;color:var(--pri);border-radius:8px;font-weight:600;font-size:14px;padding:2px;margin-top:4px}.dhd .mini{font-size:12px}
+.nm{min-height:44px;width:100%;border:0;background:none;text-align:left;color:var(--pri);font-weight:600;padding:2px 0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sum{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #C3CBD8;border-radius:10px;overflow:hidden;font-size:14.5px;line-height:1.35}
+.sum th,.sum td{padding:6px;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);text-align:left;overflow-wrap:anywhere}.sum tr>:last-child{border-right:0}.sum tbody:last-child tr:last-child>*,.sum tbody:last-child>tr>th{border-bottom:0}
+.sum thead th{background:var(--pri);color:#fff;text-align:center;font-weight:600;border-color:#4263A8}.sum thead th:nth-child(1){width:21%}.sum thead th:nth-child(2){width:17%}
+.sum tbody th{text-align:center;font-weight:400;border-bottom-color:#C3CBD8}.sum tbody th b,.sum tbody th span{display:block}.sum tbody tr:last-child td{border-bottom-color:#C3CBD8}
+.sum .k{text-align:center}.sum .k b{display:block;font-size:17px;color:var(--pri)}.sum .k small{display:block;font-size:11.5px;color:var(--sub)}.sum .free{color:var(--sub);text-align:center}.cl{white-space:nowrap}
+.pic{width:100%;border:1px solid var(--ln);border-radius:8px}a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+ol.how{margin:0;padding-left:22px}ol.how li{margin-bottom:6px}
+#print{display:none}
+@media(max-width:380px){.sum{font-size:13px}.sum th,.sum td{padding:5px 4px}.sum .k small{font-size:10.5px}}
+@media(min-width:760px){.wk{padding:16px}.tt{grid-template-columns:104px repeat(5,minmax(0,1fr)) 28px repeat(3,minmax(0,1fr));gap:5px}.ph{grid-row:1;grid-column:calc(var(--p) + 1);padding:6px 0}.ph small br{display:none}.ph small{font-size:11px}.dhd{grid-column:1;grid-row:calc(var(--d) + 1);font-size:13px}.dhd .lg{display:inline}.dhd .sm{display:none}.lunch{grid-column:7;grid-row:2/7;display:grid;place-items:center}.lunch span{writing-mode:vertical-rl}.c{grid-column:calc(var(--p) + 1);grid-row:calc(var(--d) + 1);min-height:72px;padding:4px}.c b{font-size:14px}.c.off b{font-size:12.5px}.c small{font-size:13px}.sum{font-size:16px}.sum th,.sum td{padding:8px 12px}.sum .k small{font-size:13px}.modal{align-items:center}.sheet{border-radius:18px}main{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{@page{margin:14mm}body{background:#fff;font-size:14px}body>*{display:none!important}body>#print{display:block!important}#print h1{font-size:19px;text-align:center;margin:0 0 4px}#print p{text-align:center;margin:0 0 12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#print .card{border:0;padding:0;margin:0 0 10px}#print h3{margin:6px 0 4px;font-size:15px}#print .sum{font-size:13px;border-color:#555}#print .sum th,#print .sum td{padding:3px 8px;border-color:#888}#print tbody{break-inside:avoid}#print .k b,#print .k small{display:inline;margin-right:6px}}
+</style>
+
+</head>
+<body>
+  <header class="top"><div class="topin">
+    <img id="logo" alt="" hidden>
+    <div class="ttl"><b>จองวันนิเทศการสอน</b><span id="sub"></span></div>
+    <div id="topbtns"></div>
+  </div></header>
+  <nav id="tabs" class="tabs" hidden></nav>
+  <main id="app"><div class="empty">กำลังโหลดข้อมูล…</div></main>
+  <div id="modal" class="modal" hidden></div>
+  <div id="busy" class="busy" hidden><div>กำลังบันทึก…</div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="print"></div>
+  <script>window.API_URL = "https://script.google.com/macros/s/AKfycbwo34NNtBQ8XLaJw2R3Mj4HQLJKSXBGlPHMaKQSJyEwz9xmw0CfID6cqzWjFiUJM5hZ/exec";</script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'nithet_login', DAYS = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'], DSHORT = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.'];
+  var boot = null, me = null, st = null, tab = '', ui = { role: 'teacher', move: false, fold: {}, q: '', only: false, lday: 'จันทร์' };
+  var loadedAt = 0, dirty = false, lessons = null, acts = {};
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function btn(act, label, cls, data) {
+    var d = ''; for (var k in data || {}) d += ' data-' + k + '="' + esc(data[k]) + '"';
+    return '<button type="button" class="btn ' + (cls || '') + '" data-act="' + act + '"' + d + '>' + label + '</button>';
+  }
+  function appUrl() { return boot.url || ''; }
+
+  /* ---------- เซิร์ฟเวอร์ ---------- */
+  function server(fn, args, done, quiet) {
+    if (!quiet) $('busy').hidden = false;
+    var ok = function (j) { $('busy').hidden = true; done(JSON.parse(j)); };
+    var fail = function () {
+      $('busy').hidden = true;
+      toast('เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่', true);
+      if (boot) { if (!st) login(); }
+      else $('app').innerHTML = '<div class="empty">เชื่อมต่อไม่สำเร็จ<br><br>' + btn('retry', 'ลองใหม่', 'pri') + '</div>';
+    };
+    if (window.google && google.script && google.script.run) {      // เปิดจากลิงก์ Google โดยตรง
+      var run = google.script.run.withSuccessHandler(ok).withFailureHandler(fail);
+      return run[fn].apply(run, args);
+    }
+    // เปิดจากเว็บฝาก: ไม่ส่งคุกกี้บัญชี Google ไปด้วย (omit) คนที่ล็อกอินหลายบัญชีจึงใช้ได้
+    fetch(window.API_URL, { method: 'POST', credentials: 'omit', body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { JSON.parse(t); return t; }).then(ok, fail);
+  }
+  function send(action, p, after, quiet) {
+    var who = me; p = p || {};
+    if (who.role === 'admin') { if (p.view == null) p.view = ui.view || ''; }
+    server(who.role === 'admin' ? 'adminCall' : 'teacherCall', who.role === 'admin' ? [who.pin, action, p] : [who.name, who.pin, action, p], function (r) {
+      if (me !== who) return;                       // ออกจากระบบไปแล้วระหว่างรอ
+      if (!r.auth) { forget(); login(r.error); return; }
+      if (r.state) {
+        st = r.state; loadedAt = Date.now();
+        if (who.role === 'admin') { ui.view = st.view; if (!dirty || (r.ok && action !== 'load')) { lessons = null; dirty = false; } }
+      }
+      if (r.error) toast(r.error, true); else if (r.ok) toast(r.ok);
+      if (after && !r.error) after(r);
+      render();
+    }, quiet);
+  }
+  function remember() { try { if (me.keep) localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
+  function forget() { me = null; st = null; dirty = false; lessons = null; ui.view = ''; try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  var tt;
+  function toast(m, bad) { var t = $('toast'); t.textContent = m; t.className = 'toast on' + (bad ? ' err' : ''); clearTimeout(tt); tt = setTimeout(function () { t.className = 'toast'; }, bad ? 4500 : 2600); }
+  var back = null;
+  function modal(html) { $('toast').className = 'toast'; if ($('modal').hidden) back = document.activeElement; $('modal').innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + '</div>'; $('modal').hidden = false; var b = $('modal').querySelector('button,input'); if (b) b.focus({ preventScroll: true }); }
+  function closeModal() { $('modal').hidden = true; $('modal').innerHTML = ''; if (back && back.isConnected) back.focus({ preventScroll: true }); }
+  var yes = null;
+  function ask(title, body, label, fn, red) {
+    yes = fn;
+    modal('<h2>' + title + '</h2><div>' + body + '</div><div class="row">' + btn('close', 'ไม่ใช่ตอนนี้') + btn('yes', label, red ? 'red' : 'pri') + '</div>');
+  }
+  function copy(text) {
+    var a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(a);
+    a.focus(); a.select(); a.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    a.remove();
+    if (ok) return toast('คัดลอกแล้ว นำไปวางในไลน์ได้เลย');
+    var show = function () { modal('<h2>แตะค้างเพื่อคัดลอก</h2><textarea class="in" rows="10" readonly>' + esc(text) + '</textarea><div class="row">' + btn('close', 'ปิด') + '</div>'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast('คัดลอกแล้ว นำไปวางในไลน์ได้เลย'); }, show); else show();
+  }
+
+  /* ---------- เข้าสู่ระบบ ---------- */
+  function login(err) {
+    st = null; $('tabs').hidden = true; $('topbtns').innerHTML = ''; $('sub').textContent = boot.school;
+    var t = ui.role === 'teacher';
+    $('app').innerHTML = '<div class="login"><p id="rng" style="text-align:center;margin:0 0 12px">ช่วงนิเทศ<br><b class="big">' + esc(boot.range) + '</b></p><div class="seg">' +
+      '<button type="button" data-act="role" data-r="teacher" class="' + (t ? 'on' : '') + '">ครู</button><button type="button" data-act="role" data-r="admin" class="' + (t ? '' : 'on') + '">ผอ. / ผู้ดูแล</button></div>' +
+      '<form id="lf" class="card"><h2>' + (t ? 'เลือกชื่อแล้วใส่รหัสของคุณครู' : 'ใส่รหัสผู้ดูแล') + '</h2>' +
+      (t ? '<label class="f" for="nm">ชื่อครู</label><select id="nm" class="in"><option value="">— แตะเพื่อเลือกชื่อ —</option>' + boot.names.map(function (n) { return '<option' + (n === ui.name ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' : '') +
+      '<label class="f" for="pn">รหัส ' + (t ? '4' : '6') + ' หลัก</label><input id="pn" class="in pinin" type="password" inputmode="numeric" autocomplete="off" maxlength="' + (t ? 4 : 6) + '">' +
+      '<label class="chk"><input type="checkbox" id="kp" checked>จำไว้ในเครื่องนี้ (อย่าติ๊กถ้าเป็นเครื่องส่วนรวม)</label>' +
+      (err ? '<div class="ex bad" role="alert">⚠ ' + esc(err) + '</div>' : '') +
+      '<div class="row"><button class="btn pri wide" type="submit">เข้าสู่ระบบ</button></div></form>' +
+      '<p class="mut" style="text-align:center">' + (t ? 'ลืมรหัส ติดต่อฝ่ายวิชาการ' : 'รหัสผู้ดูแลอยู่ในชีต “ตั้งค่า”') + '</p></div>';
+  }
+  document.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (e.target.id !== 'lf') return;
+    var t = ui.role === 'teacher', n = t ? $('nm').value : '', p = $('pn').value.trim();
+    if (t && !n) return toast('กรุณาเลือกชื่อครู', true);
+    if (!p) return toast('กรุณาใส่รหัส', true);
+    ui.name = n; me = { role: ui.role, name: n, pin: p, keep: $('kp').checked };
+    tab = t ? 'mine' : 'home';
+    send('load', {}, function () { remember(); });
+  });
+
+  /* ---------- วาดหน้า ---------- */
+  function render() {
+    if (!me || !st) return;
+    var A = me.role === 'admin';
+    $('sub').textContent = A ? 'ผอ. / ผู้ดูแล' : me.name;
+    $('topbtns').innerHTML = '<button type="button" data-act="reload" aria-label="โหลดข้อมูลล่าสุด" title="โหลดข้อมูลล่าสุด">↻</button><button type="button" data-act="logout">ออก</button>';
+    var tabs = A ? [['home', 'ภาพรวม'], ['people', 'ครู'], ['log', 'ประวัติ'], ['set', 'ตั้งค่า']]
+      : [['mine', 'ของฉัน' + (st.inbox.length ? ' (' + st.inbox.length + ')' : '')], ['all', 'ตารางรวม'], ['how', 'วิธีใช้']];
+    $('tabs').hidden = false;
+    $('tabs').innerHTML = tabs.map(function (t) { return '<button type="button" data-act="tab" data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('');
+    clearInterval(tick); if (!st.opening.open && st.opening.at) tick = setInterval(count, 1000);
+    $('app').innerHTML = { mine: vMine, all: vAll, how: vHow, home: vHome, people: vPeople, log: vLog, set: vSet }[tab]();
+  }
+  /* นับถอยหลังด้วยเวลาจากเซิร์ฟเวอร์ ไม่ใช้นาฬิกาเครื่อง ทุกคนจึงเปิดพร้อมกัน */
+  var tick = null;
+  function leftSec() { return Math.max(0, Math.ceil(st.opening.left - (Date.now() - loadedAt) / 1000)); }
+  function leftText() {
+    var s = leftSec(), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return (d ? d + ' วัน ' : '') + (d || h ? h + ' ชม. ' : '') + (d || h || m ? m + ' นาที ' : '') + s % 60 + ' วินาที';
+  }
+  function count() {
+    if (!st || st.opening.open) return clearInterval(tick);
+    if (leftSec() > 0) { var e = $('left'); if (e) e.textContent = leftText(); return; }
+    clearInterval(tick); st.opening.open = true;
+    if (!dirty && tab !== 'set') render();
+    toast('เปิดจองแล้ว เลือกคาบได้เลย');
+  }
+  /* ---------- ตารางสอนรายสัปดาห์ ---------- */
+  function dIdx(iso) { return new Date(iso + 'T00:00:00Z').getUTCDay(); }              // 1 = จันทร์ … 5 = ศุกร์
+  function weeks() {
+    var out = [], key = '';
+    st.board.forEach(function (d) {
+      var t = new Date(d.date + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - dIdx(d.date) + 1);
+      var k = t.toISOString().slice(0, 10);
+      if (k !== key) { out.push([]); key = k; }
+      out[out.length - 1].push(d);
+    });
+    return out;
+  }
+  /** โครงตาราง 1 สัปดาห์: มือถือ = วันเป็นคอลัมน์, จอกว้าง = วันเป็นแถว (สลับด้วย CSS จากค่า --d, --p) */
+  function weekGrid(list, n, head, cell, sub) {
+    var h = '<section class="card wk"><h3>สัปดาห์ที่ ' + n + ' <span class="mut">' + dm(list[0]) + ' – ' + dm(list[list.length - 1]) + '</span></h3>' + (sub || '') + '<div class="tt"><div class="corner"></div>';
+    for (var p = 1; p <= 8; p++) h += '<div class="ph" style="--p:' + (p > 5 ? p + 1 : p) + '"><b>' + p + '</b><small>' + st.times[p].replace('-', '-<br>') + '</small></div>';
+    h += '<div class="lunch"><span>พักกลางวัน</span></div>';
+    for (var i = 1; i <= 5; i++) {
+      var d = list.filter(function (x) { return dIdx(x.date) === i; })[0];
+      h += d ? head(d, i) : '<div class="dhd off" style="--d:' + i + '"></div>';
+      for (p = 1; p <= 8; p++) h += (d && cell(d, p, '--d:' + i + ';--p:' + (p > 5 ? p + 1 : p))) || '<div class="c no" style="--d:' + i + ';--p:' + (p > 5 ? p + 1 : p) + '"></div>';
+    }
+    return h + '</div></section>';
+  }
+  function dm(d) { var a = d.text.split(' '); return a[1] + ' ' + a[2]; }               // "วันจันทร์ที่ 11 ม.ค. 2570" → "11 ม.ค."
+  function dayHead(d, i, more) {
+    var n = d.booked.length;
+    return '<div class="dhd dc' + i + '" style="--d:' + i + '"><b><span class="lg">' + DAYS[i - 1] + '</span><span class="sm">' + DSHORT[i - 1] + '</span></b><span>' + dm(d) + '</span>' + (more || (d.closed ? '<em class="full">ปิดรับ</em>' : n >= d.max ? '<em class="full">เต็ม</em>' : '<em>ว่าง ' + (d.max - n) + '</em>')) + '</div>';
+  }
+  /** ตารางสอนให้แตะเลือก (ใช้ทั้งหน้าครูและหน้าผู้ดูแล) */
+  function pickTable(bk) {
+    var A = me.role === 'admin', wait = !A && !st.opening.open, week = {};
+    (A ? st.lessons : st.week).forEach(function (r) { week[r[0] + r[1]] = r; });
+    var any = st.board.some(function (d) { return d.mine.some(function (l) { return !l.why; }); });
+    return '<div class="legend"><span><i class="l1"></i>แตะเลือกได้</span>' + (bk ? '<span><i class="l2"></i>ที่จองไว้</span>' : '') + '<span><i class="l3"></i>จองไม่ได้</span></div>' +
+      (any ? '' : '<div class="card empty">ไม่มีคาบว่างให้จองแล้ว<br>ติดต่อผู้ดูแลเพื่อเปิดวันเพิ่ม</div>') +
+      weeks().map(function (list, k) {
+        return weekGrid(list, k + 1, function (d, i) { return dayHead(d, i); }, function (d, p, pos) {
+          var l = d.mine.filter(function (x) { return x.period === p; })[0];
+          if (!l) { var r = week[DAYS[dIdx(d.date) - 1] + p]; return r ? '<div class="c off" style="' + pos + '"><b>' + esc(r[2]) + '</b></div>' : ''; }
+          var mine = bk && bk.date === d.date && bk.period === p, why = mine ? '✓ จองไว้' : l.why === 'มีครูจองแล้ว' ? 'มีคนจอง' : l.why;
+          return '<button type="button" class="c ' + (mine ? 'me' : l.why ? 'x' : 'go') + '" style="' + pos + '" data-act="book" data-d="' + d.date + '" data-p="' + p + '"' + (mine || l.why || wait ? ' disabled' : '') + ' aria-label="' + esc(d.text + ' คาบ ' + p + ' ' + l.subject + ' ' + l.cls + ' ' + (why || (wait ? 'รอเปิดจอง' : 'เลือกได้'))) + '">' +
+            (l.free ? '<b>' + (why || 'ว่าง') + '</b>' : '<b>' + esc(l.subject) + '</b><small>' + esc(l.cls) + '</small>' + (why ? '<em>' + why + '</em>' : '')) + '</button>';
+        });
+      }).join('');
+  }
+  /** ตารางสรุป: วันละกลุ่มแถว ใช้กับหน้าตารางรวม หน้าผู้ดูแล และพิมพ์ */
+  function sumTable(name) {
+    return weeks().map(function (list, k) {
+      return '<section class="card wk"><h3>สัปดาห์ที่ ' + (k + 1) + ' <span class="mut">' + dm(list[0]) + ' – ' + dm(list[list.length - 1]) + '</span></h3><table class="sum"><thead><tr><th>วันที่</th><th>คาบ</th><th>ครูผู้สอน</th><th>วิชา / ชั้น</th></tr></thead>' + list.map(function (d) {
+        var i = dIdx(d.date), left = d.closed ? 0 : d.max - d.booked.length, rows = d.booked.map(function (x) {
+          return '<td class="k"><b>' + x.period + '</b><small>' + st.times[x.period] + '</small></td><td>' + name(x) + '</td><td>' + esc(x.subject) + ' <b class="cl">' + esc(x.cls) + '</b></td>';
+        });
+        if (left > 0) rows.push('<td colspan="3" class="free">ว่างอีก ' + left + ' ที่</td>');
+        if (d.closed) rows.push('<td colspan="3" class="free">ปิดรับ</td>');
+        return '<tbody>' + rows.map(function (r, n) { return '<tr>' + (n ? '' : '<th scope="rowgroup" class="dc' + i + '" rowspan="' + rows.length + '"><b>' + DAYS[i - 1] + '</b><span>' + dm(d) + '</span></th>') + r + '</tr>'; }).join('') + '</tbody>';
+      }).join('') + '</table></section>';
+    }).join('');
+  }
+  function swapText(s) {
+    return '<div class="ex"><b>' + esc(s.from.teacher) + '</b><div class="mut">เดิม ' + s.from.oldText + '</div>ใหม่ <b>' + s.from.newText + '</b><br>' + esc(s.from.subject + ' ' + s.from.cls) + '</div>' +
+      '<div class="ex"><b>' + esc(s.to.teacher) + '</b><div class="mut">เดิม ' + s.to.oldText + '</div>ใหม่ <b>' + s.to.newText + '</b><br>' + esc(s.to.subject + ' ' + s.to.cls) + '</div>';
+  }
+  function vMine() {
+    var h = '', b = st.booking, wait = !st.opening.open;
+    if (wait) h += '<section class="card warn"><h2>🔒 ยังไม่เปิดให้จอง</h2>' + (st.opening.at ? 'เปิดพร้อมกัน<div class="big">' + st.opening.text + '</div>เหลืออีก <b id="left">' + leftText() + '</b><p class="mut">เปิดหน้านี้รอไว้ได้ ถึงเวลาแล้วปุ่มจะกดได้เอง</p>' : 'ผู้ดูแลจะแจ้งวันเวลาเปิดจองอีกครั้ง ตอนนี้ดูคาบของตัวเองไว้ก่อนได้') + '</section>';
+    st.inbox.forEach(function (s) {
+      h += '<section class="card warn"><h2>🔄 ' + esc(s.from.teacher) + ' ขอแลกคาบกับคุณ</h2>' + swapText(s) + '<div class="row">' + btn('accept', '✓ ตกลงแลก', 'go', { id: s.id }) + btn('deny', 'ไม่แลก', 'red', { id: s.id }) + '</div></section>';
+    });
+    if (b) {
+      h += '<section class="card ok"><h2>✓ จองแล้ว</h2><div class="big">' + b.text + '<br>คาบ ' + b.period + ' (' + st.times[b.period] + ' น.)</div><div>' + esc(b.subject + ' ' + b.cls) + '</div>' +
+        (wait ? '' : b.open ? '<div class="row">' + btn('move', ui.move ? 'ปิดรายการย้าย' : 'ย้ายคาบ', 'pri') + btn('swap', 'แลกกับครูคนอื่น') + btn('cancel', 'ยกเลิก', 'red') + '</div>' : '<p class="mut">เลยเวลาแก้ไขแล้ว ถ้าจำเป็นต้องเปลี่ยน กรุณาติดต่อผู้ดูแล</p>') + '</section>';
+    } else if (!wait) h += '<section class="card"><h2>ยังไม่ได้จอง</h2><div>แตะคาบที่ต้องการให้ ผอ. เข้านิเทศ เลือกได้ 1 คาบ</div></section>';
+    st.outbox.forEach(function (s) {
+      h += '<section class="card warn"><h2>⏳ รอ' + esc(s.to.teacher) + 'ตอบรับ</h2>' + swapText(s) + '<div class="row">' + btn('tell', 'คัดลอกข้อความไปบอกในไลน์', 'pri', { id: s.id }) + btn('drop', 'ยกเลิกคำขอ', 'red', { id: s.id }) + '</div></section>';
+    });
+    if (!b || (ui.move && b.open)) h += '<h2 class="sec" id="days">' + (b ? 'ย้ายไปคาบไหน' : wait ? 'ตารางสอนของคุณครู' : 'แตะคาบที่ต้องการในตารางสอน') + '</h2>' + pickTable(b);
+    return h;
+  }
+  function vAll() {
+    var can = {};
+    if (st.opening.open) st.partners.forEach(function (p) { if (p.pairs.length) can[p.teacher] = 1; });
+    return '<p class="mut">' + (Object.keys(can).length ? 'แตะ “ขอแลก” ใต้ชื่อครู เพื่อขอแลกคาบ' : 'ดูว่าวันไหนใครจองแล้ว') + '</p>' + sumTable(function (x) {
+      return esc(x.teacher) + (can[x.teacher] ? '<button type="button" class="mini" data-act="swapWith" data-t="' + esc(x.teacher) + '">ขอแลก</button>' : x.teacher === me.name ? ' <span class="tag g">คุณ</span>' : '');
+    });
+  }
+  function vHow() {
+    return '<section class="card"><h2>วิธีจอง</h2><ol class="how"><li>ไปที่แท็บ “ของฉัน” ระบบแสดงเฉพาะคาบที่คุณครูสอน (ครูปฐมวัยเลือกได้ทุกคาบ)</li><li>ในตารางสอน แตะช่องสีฟ้าที่ต้องการ แล้วกดยืนยัน</li><li>จองได้คนละ 1 คาบ วันละไม่เกิน ' + st.board[0].max + ' คน และไม่ซ้ำคาบกัน</li></ol></section>' +
+      '<section class="card"><h2>เปลี่ยนใจทำอย่างไร</h2><ol class="how"><li><b>ย้ายคาบ</b> — ย้ายไปคาบที่ยังว่างได้ทันที</li><li><b>แลกกับครูคนอื่น</b> — เลือกครูและคาบ แล้วรออีกฝ่ายกด “ตกลงแลก” ระหว่างรอ คาบเดิมยังเป็นของคุณครู</li><li><b>ยกเลิก</b> — คืนที่ให้คนอื่น แล้วจองใหม่ได้</li></ol></section>' +
+      '<section class="card"><h2>แลกกันได้เมื่อไร</h2>การแลกคือสลับ<b>วัน</b>กัน แต่ละคนใช้คาบที่ตัวเองสอนในวันใหม่ ถ้าไม่มีคาบสอนในวันของอีกฝ่าย ระบบจะไม่แสดงให้แลก</section>';
+  }
+
+  /* ---------- ผู้ดูแล ---------- */
+  function vHome() {
+    var all = st.teachers.length, none = st.teachers.filter(function (t) { return !t.booking; }), n = all - none.length, op = st.opening;
+    var h = '<section class="card ' + (op.open ? 'ok' : 'warn') + '"><h2>' + (op.open ? '🔓 เปิดให้จองอยู่' : op.at ? '⏰ ตั้งเวลาเปิดจองแล้ว' : '🔒 ยังไม่เปิดให้จอง') + '</h2>' + (op.open ? '' : op.at ? '<div class="big">' + op.text + '</div>เหลืออีก <b id="left">' + leftText() + '</b>' : 'ครูเข้าดูคาบตัวเองได้ แต่ยังกดจองไม่ได้') +
+      '<div class="row">' + (op.open ? btn('openOff', 'หยุดรับจอง', 'red') : btn('openAt', op.at ? 'เปลี่ยนวันเวลา' : 'ตั้งวันเวลาเปิดจอง', 'pri') + btn('openNow', 'เปิดเลยตอนนี้') + (op.at ? btn('openOff', 'ยกเลิกเวลาที่ตั้ง', 'red') : '')) + (op.at || op.open ? btn('copyOpen', 'คัดลอกประกาศส่งไลน์') : '') + '</div></section>';
+    h += '<section class="card"><h2>จองแล้ว ' + n + ' จาก ' + all + ' คน</h2><div class="bar"><i style="width:' + (all ? n / all * 100 : 0) + '%"></i></div>' +
+      (none.length ? '<p class="mut">ยังไม่จอง ' + none.length + ' คน แตะชื่อเพื่อจองแทนได้</p><div class="chips">' + none.map(function (t) { return '<button type="button" data-act="person" data-t="' + esc(t.name) + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' : '<div>✓ ครบทุกคนแล้ว</div>') +
+      '<div class="row">' + btn('picture', 'ทำรูปตารางส่งไลน์', 'pri') + btn('copyAll', 'คัดลอกเป็นข้อความ') + (none.length ? btn('copyNone', 'คัดลอกข้อความตามครูที่ยังไม่จอง') : '') + btn('print', 'พิมพ์ตาราง') + '</div></section>';
+    if (st.problems.length) h += '<section class="card bad"><h2>⚠ ต้องแก้ไข</h2>' + st.problems.map(function (p) { return '<div>• ' + esc(p) + '</div>'; }).join('') + '<p class="mut">แตะชื่อครูด้านล่างเพื่อย้ายหรือยกเลิก</p></section>';
+    st.swaps.forEach(function (s) { h += '<section class="card warn"><h2>🔄 คำขอแลกที่รอ' + esc(s.to.teacher) + 'ตอบ</h2>' + swapText(s) + '<div class="row">' + btn('drop', 'ยกเลิกคำขอ', 'red', { id: s.id }) + '</div></section>'; });
+    h += '<h2 class="sec">ตารางสรุปการนิเทศ</h2><p class="mut">แตะชื่อครูเพื่อแก้ไข</p>' + sumTable(function (x) { return '<button type="button" class="nm" data-act="person" data-t="' + esc(x.teacher) + '">' + esc(x.teacher) + '</button>'; });
+    var nc = st.board.reduce(function (a, d) { return a + (d.closed ? 1 : 0) + d.closedPeriods.length; }, 0);
+    h += '<button type="button" class="fold" data-act="fold" data-k="close" aria-expanded="' + !!ui.fold.close + '"><span>ปิด/เปิดรับ วันหรือคาบที่ ผอ. ไม่ว่าง' + (nc ? ' (ปิดอยู่ ' + nc + ')' : '') + '</span><span>' + (ui.fold.close ? '▲' : '▼') + '</span></button>';
+    if (ui.fold.close) h += '<p class="mut">แตะช่องเพื่อปิดหรือเปิดคาบนั้น แตะ “ทั้งวัน” เพื่อปิดหรือเปิดทั้งวัน</p>' + weeks().map(function (list, k) {
+      return weekGrid(list, k + 1, function (d, i) {
+        return dayHead(d, i, '<button type="button" class="mini" data-act="closeDay" data-k="' + d.date + '" data-on="' + (d.closed ? '' : 1) + '" data-n="' + d.booked.length + '" aria-label="' + (d.closed ? 'เปิดทั้งวัน ' : 'ปิดทั้งวัน ') + d.text + '">' + (d.closed ? 'เปิดวัน' : 'ทั้งวัน') + '</button>');
+      }, function (d, p, pos) {
+        var off = d.closed || d.closedPeriods.indexOf(p) >= 0, b = d.booked.filter(function (x) { return x.period === p; }).length;
+        return '<button type="button" class="c ' + (off ? 'x' : 'go') + '" style="' + pos + '" data-act="closeDay" data-k="' + d.date + '|' + p + '" data-on="' + (off ? '' : 1) + '" data-n="' + b + '"' + (d.closed ? ' disabled' : '') + ' aria-label="' + d.text + ' คาบ ' + p + (off ? ' ปิดอยู่' : ' เปิดอยู่') + '"><b>' + (off ? 'ปิด' : 'เปิด') + '</b>' + (b ? '<small>มีจอง</small>' : '') + '</button>';
+      });
+    }).join('');
+    return h;
+  }
+  function norm(s) { return s.replace(/^ครู/, '').replace(/[\s็-๎]/g, ''); }
+  function peopleRows() {
+    var q = norm(ui.q);
+    return st.teachers.filter(function (t) { return (!q || norm(t.name).indexOf(q) >= 0) && (!ui.only || !t.booking); }).map(function (t) {
+      return '<button type="button" class="bk" data-act="person" data-t="' + esc(t.name) + '"><span class="d"><b>' + esc(t.name) + '</b><small>' + (t.booking ? t.booking.text + ' คาบ ' + t.booking.period : 'รหัส ' + (ui.pins ? esc(t.pin) : '••••')) + (t.booking && ui.pins ? ' · รหัส ' + esc(t.pin) : '') + '</small></span>' + (t.booking ? '<span class="tag g">✓ จองแล้ว</span>' : '<span class="tag r">ยังไม่จอง</span>') + '</button>';
+    }).join('') || '<div class="empty">ไม่พบชื่อครู</div>';
+  }
+  function vPeople() {
+    if (ui.view) return vPerson();
+    return '<section class="card"><label class="f" for="q" style="margin-top:0">ค้นหาชื่อครู</label><input id="q" class="in" value="' + esc(ui.q) + '" placeholder="พิมพ์บางส่วนของชื่อ" autocomplete="off">' +
+      '<div class="row">' + btn('only', ui.only ? '✓ เฉพาะยังไม่จอง' : 'เฉพาะยังไม่จอง') + btn('pins', ui.pins ? 'ซ่อนรหัส' : 'แสดงรหัส') + btn('addT', '+ เพิ่มครู') + btn('copyPins', 'คัดลอกรหัสครูทั้งหมด', 'pri') + '</div><div id="plist" style="margin-top:10px">' + peopleRows() + '</div></section>';
+  }
+  function vPerson() {
+    var t = st.teachers.filter(function (x) { return x.name === ui.view; })[0];
+    if (!t) { ui.view = ''; return vPeople(); }
+    var b = t.booking, h = '<button type="button" class="fold" data-act="backP">‹ กลับไปรายชื่อครู</button>';
+    h += '<section class="card ' + (b ? 'ok' : '') + '"><h2>' + esc(t.name) + '</h2>' + (b ? '<div class="big">' + b.text + ' คาบ ' + b.period + '</div><div class="row">' + btn('swap', 'แลกกับครูคนอื่น') + btn('cancel', 'ยกเลิกการจอง', 'red') + '</div>' : '<div>ยังไม่ได้จอง</div>') + '</section>';
+    function fold(k, title, body) { return '<button type="button" class="fold" data-act="fold" data-k="' + k + '" aria-expanded="' + !!ui.fold[k] + '"><span>' + title + '</span><span>' + (ui.fold[k] ? '▲' : '▼') + '</span></button>' + (ui.fold[k] ? body() : ''); }
+    h += fold('pbook', b ? 'ย้ายไปวันหรือคาบอื่น' : 'จองแทนครู', function () { return pickTable(b); });
+    h += fold('pless', 'แก้ไขตารางสอน' + (dirty ? ' • ยังไม่บันทึก' : ''), lessonForm);
+    h += fold('pacc', 'ชื่อและรหัส', function () {
+      return '<section class="card"><div>รหัสเข้าใช้: <b class="big">' + esc(t.pin) + '</b></div><div class="row">' + btn('copyPin', 'คัดลอกรหัสส่งให้ครู', 'pri') + btn('newPin', 'เปลี่ยนรหัสใหม่') + '</div><label class="chk"><input type="checkbox" id="fr"' + (t.free ? ' checked' : '') + '>จองได้ทุกวันทุกคาบ (เช่น ครูปฐมวัย)</label><label class="f" for="rn">ชื่อครู</label><input id="rn" class="in" maxlength="40" value="' + esc(t.name) + '"><div class="row">' + btn('rename', 'บันทึกชื่อ') + btn('removeT', 'เอาครูออกจากระบบ', 'red') + '</div></section>';
+    });
+    return h;
+  }
+  function getLessons() {
+    if (!lessons) { lessons = {}; st.lessons.forEach(function (r) { lessons[r[0] + r[1]] = [r[2], r[3]]; }); }
+    return lessons;
+  }
+  function lessonForm() {
+    var L = getLessons();
+    return '<section class="card"><div class="seg">' + DAYS.map(function (d) { return '<button type="button" data-act="lday" data-d="' + d + '" class="' + (d === ui.lday ? 'on' : '') + '" aria-label="' + d + '" style="padding:0">' + { 'จันทร์': 'จ.', 'อังคาร': 'อ.', 'พุธ': 'พ.', 'พฤหัสบดี': 'พฤ.', 'ศุกร์': 'ศ.' }[d] + '</button>'; }).join('') + '</div>' +
+      '<div class="les mut"><b>คาบ</b><span>วิชา</span><span>ชั้น/ห้อง</span></div>' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (p) {
+        var k = ui.lday + p, v = L[k] || ['', ''];
+        return '<div class="les"><b>' + p + '</b><input class="in" data-l="' + k + '" data-i="0" maxlength="80" value="' + esc(v[0]) + '" aria-label="วิชา คาบ ' + p + '" placeholder="ว่าง"><input class="in" data-l="' + k + '" data-i="1" maxlength="80" value="' + esc(v[1]) + '" aria-label="ชั้น คาบ ' + p + '"></div>';
+      }).join('') + '<p class="mut">ลบชื่อวิชาออก = คาบว่าง แก้ได้หลายวันแล้วบันทึกครั้งเดียว</p><div class="row">' + btn('saveL', 'บันทึกตารางสอน', 'pri') + btn('undoL', 'คืนค่าเดิม') + '</div></section>';
+  }
+  function vLog() {
+    return '<section class="card"><h2>ประวัติการใช้งาน</h2>' + (st.log.map(function (r) { return '<div class="bk"><span class="d">' + esc(r[2]) + '<small>' + esc(r[1]) + ' · ' + esc(r[0].slice(0, 16)) + '</small></span></div>'; }).join('') || '<div class="empty">ยังไม่มีรายการ</div>') + '</section>';
+  }
+  function vSet() {
+    var s = st.settings;
+    function f(id, label, type, v, more) { return '<div><label class="f" for="' + id + '">' + label + '</label><input id="' + id + '" class="in" type="' + type + '" value="' + esc(v) + '" ' + (more || '') + '></div>'; }
+    return '<section class="card"><h2>ช่วงนิเทศ</h2><div class="g2">' + f('s1', 'วันเริ่ม', 'date', s.start) + f('s2', 'วันสิ้นสุด', 'date', s.end) + f('s3', 'รับกี่คนต่อวัน', 'number', s.max, 'min="1" max="8" inputmode="numeric"') + f('s4', 'แก้ไขได้ถึงกี่วันก่อนนิเทศ', 'number', s.cutoff, 'min="0" max="30" inputmode="numeric"') + '</div>' +
+      f('s5', 'วิชาที่ไม่ให้จอง (คั่นด้วย ,)', 'text', s.skip) + f('s6', 'ชื่อโรงเรียน', 'text', s.school) + f('s7', 'เปลี่ยนรหัสผู้ดูแล (เว้นว่าง = ใช้รหัสเดิม)', 'text', '', 'inputmode="numeric" maxlength="6" placeholder="เลข 6 หลัก" autocomplete="off"') +
+      '<div class="row">' + btn('saveSet', 'บันทึกการตั้งค่า', 'pri') + '</div></section><p class="mut">วันเสาร์-อาทิตย์ไม่เปิดให้จองโดยอัตโนมัติ ปิดวันหยุดหรือวันที่ติดงานได้ที่หน้า “ภาพรวม”</p>' +
+      '<p><a class="mut" href="' + esc(st.sheetUrl) + '" target="_blank" rel="noopener">เปิด Google Sheet ข้อมูลดิบ (เฉพาะบัญชีเจ้าของ)</a></p>';
+  }
+
+  /* ---------- แลกคาบ ---------- */
+  function who() { return me.role === 'admin' ? ui.view : me.name; }
+  function swapPick() {
+    var can = st.partners.filter(function (p) { return p.pairs.length; });
+    modal('<h2>แลกกับใคร</h2>' + (can.length ? '<p class="mut">แสดงเฉพาะครูที่แลกกันได้ตามตารางสอน</p>' + can.map(function (p) { return '<button type="button" class="opt" data-act="swapWith" data-t="' + esc(p.teacher) + '"><span><b>' + esc(p.teacher) + '</b><br><span class="mut">' + p.text + ' คาบ ' + p.period + '</span></span></button>'; }).join('') : '<p>ตอนนี้ยังไม่มีครูที่แลกกันได้ ลองใช้ “ย้ายคาบ” ไปคาบที่ว่างแทน</p>') + '<div class="row">' + btn('close', 'ปิด') + '</div>');
+  }
+  var sw = null;
+  function swapForm() {
+    var P = sw.p, b = me.role === 'admin' ? st.teachers.filter(function (t) { return t.name === ui.view; })[0].booking : st.booking;
+    function uniq(side) { var s = {}, o = []; P.pairs.forEach(function (x) { var l = x[side]; if (!s[l.period]) { s[l.period] = 1; o.push(l); } }); return o; }
+    var A = uniq('a'), B = uniq('b').filter(function (l) { return P.pairs.some(function (x) { return x.a.period === sw.a && x.b.period === l.period; }); });
+    if (!B.some(function (l) { return l.period === sw.b; })) sw.b = B[0].period;
+    function opts(list, side) { return list.map(function (l) { var on = sw[side] === l.period; return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="sw" data-s="' + side + '" data-p="' + l.period + '" aria-pressed="' + on + '"><b>' + (on ? '◉' : '○') + ' คาบ ' + l.period + '</b><span>' + esc(l.subject + ' ' + l.cls) + '</span></button>'; }).join(''); }
+    modal('<h2>แลกกับ' + esc(P.teacher) + '</h2><b>' + esc(who()) + ' ย้ายไป ' + P.text + '</b>' + opts(A, 'a') + '<div style="height:14px"></div><b>' + esc(P.teacher) + ' ย้ายไป ' + b.text + '</b>' + opts(B, 'b') +
+      '<div class="row">' + btn('close', 'ปิด') + btn('swapGo', me.role === 'admin' ? 'แลกให้เลย' : 'ส่งคำขอแลก', 'pri') + '</div>');
+  }
+
+  /* ---------- ข้อความ ---------- */
+  function link() { return appUrl() ? '\n🔗 ' + appUrl() : ''; }
+  function summary() {
+    var none = st.teachers.filter(function (t) { return !t.booking; });
+    return '📣 ตารางนิเทศการสอน\n' + boot.school + '\n━━━━━━━━━━\n' + st.board.filter(function (d) { return d.booked.length; }).map(function (d) {
+      return '🗓 ' + d.text + '\n' + d.booked.map(function (x) { return '• คาบ ' + x.period + ' (' + st.times[x.period] + ') ' + x.teacher + ' – ' + x.subject + ' ' + x.cls; }).join('\n');
+    }).join('\n\n') + '\n━━━━━━━━━━\n📊 จองแล้ว ' + (st.teachers.length - none.length) + ' จาก ' + st.teachers.length + ' คน';
+  }
+  function doPrint() {
+    if (!st.board.some(function (d) { return d.booked.length; })) return toast('ยังไม่มีครูจอง', true);
+    $('print').innerHTML = '<h1>ตารางนิเทศการสอน</h1><p>' + esc(boot.school) + ' · ' + range() + '</p>' + sumTable(function (x) { return esc(x.teacher); });
+    window.print();
+  }
+  function range() { var b = st.board; return dm(b[0]) + ' – ' + dm(b[b.length - 1]) + ' ' + b[0].text.split(' ')[3]; }
+  /** วาดตารางสรุปเป็นรูป PNG สำหรับส่งไลน์ */
+  function drawPicture() {
+    var rows = [], W = 1080, RH = 58, X = [40, 230, 400, 740, 1040], top = 214;
+    st.board.forEach(function (d) { rows.push({ d: d, n: Math.max(1, d.booked.length) }); });
+    var total = rows.reduce(function (a, r) { return a + r.n; }, 0), c = document.createElement('canvas'), g = c.getContext('2d');
+    var none = st.teachers.filter(function (t) { return !t.booking; }).length;
+    c.width = W; c.height = top + total * RH + 90;
+    function text(t, x, y, w, size, bold, color, center) {
+      g.fillStyle = color || '#16202E';
+      do { g.font = (bold ? '700 ' : '400 ') + size + 'px Sarabun, "Leelawadee UI", Tahoma, sans-serif'; size--; } while (g.measureText(t).width > w && size > 13);
+      g.textAlign = center ? 'center' : 'left'; g.textBaseline = 'middle'; g.fillText(t, center ? x + w / 2 : x, y);
+    }
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = '#1B3F8F'; g.fillRect(0, 0, W, 140);
+    text('ตารางนิเทศการสอน', 40, 50, 1000, 44, true, '#fff', true); text(boot.school + '  ·  ' + range(), 40, 102, 1000, 28, false, '#D5DFF5', true);
+    g.fillStyle = '#E8EEFB'; g.fillRect(X[0], 160, X[4] - X[0], 54);
+    ['วันที่', 'คาบ / เวลา', 'ครูผู้สอน', 'วิชา / ชั้น'].forEach(function (t, i) { text(t, X[i], 187, X[i + 1] - X[i], 26, true, '#1B3F8F', true); });
+    var y = top, BG = ['#FFF3C4', '#FFE0EC', '#DDF3E0', '#FFE5CF', '#DCEBFF'];
+    rows.forEach(function (r) {
+      var i = dIdx(r.d.date) - 1, h = r.n * RH;
+      g.fillStyle = BG[i]; g.fillRect(X[0], y, X[1] - X[0], h);
+      if (r.n > 1) { text(DAYS[i], X[0], y + h / 2 - 17, X[1] - X[0], 27, true, '', true); text(dm(r.d), X[0], y + h / 2 + 18, X[1] - X[0], 24, false, '', true); }
+      else text(DAYS[i] + ' ' + dm(r.d), X[0] + 6, y + h / 2, X[1] - X[0] - 12, 25, true, '', true);
+      if (!r.d.booked.length) text(r.d.closed ? 'ปิดรับ' : 'ยังไม่มีครูจอง', X[1], y + RH / 2, X[4] - X[1], 24, false, '#5B6778', true);
+      r.d.booked.forEach(function (b, k) {
+        var m = y + k * RH + RH / 2;
+        text(b.period + '  (' + st.times[b.period] + ')', X[1] + 8, m, X[2] - X[1] - 16, 23, false, '', true);
+        text(b.teacher, X[2] + 14, m, X[3] - X[2] - 24, 26, true); text(b.subject + ' ' + b.cls, X[3] + 14, m, X[4] - X[3] - 24, 25);
+        if (k) { g.strokeStyle = '#DDE2EA'; g.beginPath(); g.moveTo(X[1], y + k * RH); g.lineTo(X[4], y + k * RH); g.stroke(); }
+      });
+      g.strokeStyle = '#8E9BB0'; g.lineWidth = 1.5; g.strokeRect(X[0], y, X[4] - X[0], h);
+      y += h;
+    });
+    g.strokeStyle = '#8E9BB0'; [1, 2, 3].forEach(function (i) { g.beginPath(); g.moveTo(X[i], 160); g.lineTo(X[i], i === 1 ? y : 214); g.stroke(); });
+    g.strokeRect(X[0], 160, X[4] - X[0], y - 160);
+    text('จองแล้ว ' + (st.teachers.length - none) + ' จาก ' + st.teachers.length + ' คน', 40, y + 44, 1000, 26, true, none ? '#8F3F00' : '#0B6B3A', true);
+    return c.toDataURL('image/png');
+  }
+  function picture() {
+    var go = function () {
+      var u = drawPicture();
+      modal('<h2>รูปตารางสรุป</h2><p class="mut">มือถือ: แตะค้างที่รูปแล้วเลือกบันทึกหรือแชร์ไปไลน์ · คอม: กดบันทึกรูป</p><img class="pic" alt="ตารางสรุปการนิเทศ" src="' + u + '"><div class="row">' + btn('close', 'ปิด') + '<a class="btn pri" download="ตารางนิเทศ.png" href="' + u + '">บันทึกรูป</a></div>');
+    };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 26px Sarabun', 'ก'), document.fonts.load('700 26px Sarabun', 'ก')]).then(go, go); else go();
+  }
+
+  /* ---------- ปุ่มทั้งหมด ---------- */
+  function guard(fn) { if (dirty) ask('ยังไม่ได้บันทึกตารางสอน', 'ถ้าออกตอนนี้ สิ่งที่แก้ไว้จะหายไป', 'ออกโดยไม่บันทึก', function () { dirty = false; lessons = null; fn(); }, true); else fn(); }
+  acts = {
+    retry: function () { location.reload(); },
+    close: closeModal,
+    yes: function () { var f = yes; yes = null; closeModal(); if (f) f(); },
+    role: function (d) { ui.role = d.r; login(); },
+    logout: function () { guard(function () { ask('ออกจากระบบ', 'ครั้งหน้าต้องใส่รหัสใหม่', 'ออกจากระบบ', function () { forget(); login(); }); }); },
+    reload: function () { guard(function () { send('load', {}, function () { toast('ข้อมูลล่าสุดแล้ว'); }); }); },
+    tab: function (d) { guard(function () { tab = d.t; ui.view = me.role === 'admin' ? '' : ui.view; render(); window.scrollTo(0, 0); }); },
+    fold: function (d) { ui.fold[d.k] = !ui.fold[d.k]; render(); },
+    move: function () { ui.move = !ui.move; render(); if (ui.move) $('days').scrollIntoView({ block: 'start' }); },
+    book: function (d) {
+      var day = st.board.filter(function (x) { return x.date === d.d; })[0], l = day.mine.filter(function (x) { return x.period === +d.p; })[0];
+      var A = me.role === 'admin', has = A ? st.teachers.filter(function (t) { return t.name === ui.view; })[0].booking : st.booking;
+      ask(has ? 'ย้ายมาคาบนี้ใช่ไหม' : 'จองคาบนี้ใช่ไหม', (A ? '<b>' + esc(ui.view) + '</b>' : '') + '<div class="big">' + day.text + '<br>คาบ ' + l.period + ' (' + st.times[l.period] + ' น.)</div>' + esc(l.subject + ' ' + l.cls) + (has ? '<p class="mut">คาบเดิม ' + has.text + ' คาบ ' + has.period + ' จะว่างให้คนอื่นจองได้</p>' : ''), has ? 'ยืนยันย้าย' : 'ยืนยันจอง', function () {
+        send('book', { teacher: ui.view, date: d.d, period: +d.p }, function () { ui.move = false; ui.fold.pbook = false; window.scrollTo(0, 0); });
+      });
+    },
+    cancel: function () { ask('ยกเลิกการจองใช่ไหม', 'คาบนี้จะว่างให้ครูคนอื่นจองได้ทันที', 'ยกเลิกการจอง', function () { send('cancel', { teacher: ui.view }); }, true); },
+    swap: swapPick,
+    swapWith: function (d) { var p = st.partners.filter(function (x) { return x.teacher === d.t; })[0]; sw = { p: p, a: p.pairs[0].a.period, b: p.pairs[0].b.period }; swapForm(); },
+    sw: function (d) { sw[d.s] = +d.p; swapForm(); },
+    swapGo: function () { closeModal(); send(me.role === 'admin' ? 'swap' : 'askSwap', { teacher: ui.view, to: sw.p.teacher, newFrom: sw.a, newTo: sw.b }, function () { if (me.role !== 'admin') { tab = 'mine'; window.scrollTo(0, 0); } }); },
+    accept: function (d) { ask('ตกลงแลกใช่ไหม', swapText(st.inbox.filter(function (s) { return s.id === d.id; })[0]), 'ตกลงแลก', function () { send('acceptSwap', { id: d.id }); }); },
+    deny: function (d) { ask('ไม่แลกใช่ไหม', 'คำขอนี้จะถูกปฏิเสธ คาบเดิมไม่เปลี่ยน', 'ไม่แลก', function () { send('denySwap', { id: d.id }); }, true); },
+    drop: function (d) { ask('ยกเลิกคำขอแลกใช่ไหม', 'คาบเดิมของทั้งสองคนไม่เปลี่ยน', 'ยกเลิกคำขอ', function () { send('dropSwap', { id: d.id }); }, true); },
+    tell: function (d) { var s = st.outbox.filter(function (x) { return x.id === d.id; })[0]; copy('🔄 ขอแลกวันนิเทศครับ/ค่ะ ' + s.to.teacher + '\n• ' + s.from.teacher + ' → ' + s.from.newText + '\n• ' + s.to.teacher + ' → ' + s.to.newText + '\nถ้าสะดวก เข้าเว็บแล้วกด “ตกลงแลก” ได้เลย' + link()); },
+    // ผู้ดูแล
+    person: function (d) { guard(function () { ui.fold.pbook = !st.teachers.filter(function (t) { return t.name === d.t; })[0].booking; ui.fold.pless = ui.fold.pacc = false; send('load', { view: d.t }, function () { tab = 'people'; window.scrollTo(0, 0); }); }); },
+    backP: function () { guard(function () { ui.view = ''; render(); window.scrollTo(0, 0); }); },
+    only: function () { ui.only = !ui.only; render(); },
+    pins: function () { ui.pins = !ui.pins; render(); },
+    closeDay: function (d) {
+      var go = function () { send('close', { key: d.k, on: !!d.on }); };
+      if (d.on && +d.n) ask('มีครูจองไว้แล้ว ' + d.n + ' คน', 'ปิดรับได้ แต่การจองเดิมยังอยู่ ต้องย้ายครูออกเองภายหลัง', 'ปิดรับ', go, true); else go();
+    },
+    openAt: function () { modal('<h2>ตั้งวันเวลาเปิดจอง</h2><p class="mut">ครูทุกคนจะกดจองได้พร้อมกันเมื่อถึงเวลานี้</p><label class="f" for="od">วันที่</label><input id="od" class="in" type="date" value="' + esc(st.opening.at.slice(0, 10)) + '"><label class="f" for="ot">เวลา</label><input id="ot" class="in" type="time" value="' + esc(st.opening.at.slice(11) || '08:00') + '"><div class="row">' + btn('close', 'ปิด') + btn('openGo', 'บันทึก', 'pri') + '</div>'); },
+    openGo: function () { var a = $('od').value, b = $('ot').value.slice(0, 5); if (!a || !b) return toast('กรุณาเลือกวันที่และเวลา', true); closeModal(); send('setOpen', { value: a + ' ' + b }); },
+    openNow: function () { ask('เปิดให้จองเลยใช่ไหม', 'ครูทุกคนจะกดจองได้ทันที', 'เปิดเลย', function () { send('setOpen', { value: 'เปิด' }); }); },
+    openOff: function () { ask('หยุดรับจองใช่ไหม', 'ครูจะจอง ย้าย แลก หรือยกเลิกไม่ได้ จนกว่าจะเปิดใหม่ การจองที่มีอยู่ไม่หาย', 'หยุดรับจอง', function () { send('setOpen', { value: '' }); }, true); },
+    copyOpen: function () { copy('📣 ' + (st.opening.open ? 'เปิดจองวันนิเทศการสอนแล้ว' : 'แจ้งเปิดจองวันนิเทศการสอน') + '\n' + (st.opening.open ? '' : '⏰ เปิดพร้อมกัน ' + st.opening.text + '\n') + '• เลือกชื่อและใส่รหัสของคุณครู\n• จองได้คนละ 1 คาบ วันละไม่เกิน ' + st.settings.max + ' คน' + link()); },
+    copyAll: function () { copy(summary()); },
+    copyNone: function () { copy('📣 แจ้งคุณครูที่ยังไม่ได้จองวันนิเทศการสอน\n' + st.teachers.filter(function (t) { return !t.booking; }).map(function (t) { return '• ' + t.name; }).join('\n') + '\nกรุณาเลือกวันและคาบด้วยครับ 🙏' + link()); },
+    print: doPrint,
+    picture: picture,
+    addT: function () { modal('<h2>เพิ่มครู</h2><label class="f" for="an">ชื่อครู</label><input id="an" class="in" maxlength="40" placeholder="เช่น ครูสมชาย"><label class="chk"><input type="checkbox" id="af">จองได้ทุกวันทุกคาบ (เช่น ครูปฐมวัย)</label><p class="mut">ระบบสร้างรหัสให้เอง ถ้าไม่ติ๊กช่องนี้ ให้ใส่ตารางสอนของครูต่อ</p><div class="row">' + btn('close', 'ปิด') + btn('addGo', 'เพิ่ม', 'pri') + '</div>'); },
+    addGo: function () { var n = $('an').value.trim(); if (!n) return toast('กรุณาใส่ชื่อครู', true); var f = $('af').checked; closeModal(); send('addTeacher', { name: n, free: f }, function () { rebootNames(); ui.fold.pless = !f; ui.fold.pacc = f; ui.fold.pbook = false; }); },
+    copyPin: function () { var t = st.teachers.filter(function (x) { return x.name === ui.view; })[0]; copy('📌 จองวันนิเทศการสอน\n' + t.name + '\nรหัสเข้าใช้: ' + t.pin + '\n(รหัสส่วนตัว กรุณาไม่ส่งต่อ)' + link()); },
+    copyPins: function () { copy('📌 รหัสจองวันนิเทศการสอน\n' + (st.opening.open ? 'เปิดจองแล้ว' : st.opening.at ? '⏰ เปิดพร้อมกัน ' + st.opening.text : 'วันเวลาเปิดจองจะแจ้งอีกครั้ง') + link() + '\n━━━━━━━━━━\n' + st.teachers.map(function (t, i) { return (i + 1) + '. ' + t.name + ' = ' + t.pin; }).join('\n')); },
+    newPin: function () { ask('เปลี่ยนรหัสใหม่ใช่ไหม', 'รหัสเดิมจะใช้ไม่ได้ทันที', 'เปลี่ยนรหัส', function () { send('newPin', { teacher: ui.view }); }); },
+    rename: function () { var n = $('rn').value.trim(); guard(function () { send('renameTeacher', { teacher: ui.view, name: n }, rebootNames); }); },
+    removeT: function () { ask('เอา' + esc(ui.view) + 'ออกใช่ไหม', 'การจองของครูคนนี้จะถูกลบด้วย', 'เอาออก', function () { send('removeTeacher', { teacher: ui.view }, rebootNames); }, true); },
+    lday: function (d) { ui.lday = d.d; render(); },
+    undoL: function () { lessons = null; dirty = false; render(); },
+    saveL: function () {
+      var rows = [], L = getLessons(), bad = '';
+      DAYS.forEach(function (d) { for (var p = 1; p <= 8; p++) { var v = L[d + p]; if (!v) continue; var s = v[0].trim(), c = v[1].trim(); if (s) rows.push([d, p, s, c]); else if (c) bad = bad || 'วัน' + d + ' คาบ ' + p + ' มีชั้นแต่ไม่มีชื่อวิชา'; } });
+      if (bad) return toast(bad, true);
+      send('saveLessons', { teacher: ui.view, rows: rows });
+    },
+    saveSet: function () {
+      var v = { start: $('s1').value, end: $('s2').value, max: $('s3').value, cutoff: $('s4').value, skip: $('s5').value, school: $('s6').value, adminPin: $('s7').value.trim() };
+      ask('บันทึกการตั้งค่าใช่ไหม', v.adminPin ? 'รหัสผู้ดูแลจะเปลี่ยนเป็น <b>' + esc(v.adminPin) + '</b>' : 'มีผลกับครูทุกคนทันที', 'บันทึก', function () { send('saveSettings', { values: v }, function () { boot.school = v.school; if (v.adminPin) { me.pin = v.adminPin; remember(); } }); });
+    }
+  };
+  function rebootNames() { boot.names = st.teachers.map(function (t) { return t.name; }); }
+  document.addEventListener('click', function (e) {
+    if (e.target === $('modal')) return closeModal();
+    var b = e.target.closest('[data-act]');
+    if (b && !b.disabled && acts[b.dataset.act]) acts[b.dataset.act](b.dataset);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+  document.addEventListener('change', function (e) { if (e.target.id === 'fr') { var on = e.target.checked; guard(function () { send('setFree', { teacher: ui.view, on: on }); }); } });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'q') { ui.q = e.target.value; $('plist').innerHTML = peopleRows(); }
+    var k = e.target.dataset.l;
+    if (k) { var L = getLessons(); L[k] = L[k] || ['', '']; L[k][+e.target.dataset.i] = e.target.value; dirty = true; }
+  });
+  // กลับมาที่หน้าเว็บหลังทิ้งไว้ → โหลดข้อมูลล่าสุดเงียบ ๆ (ไม่รบกวนถ้ากำลังพิมพ์หรือเปิดหน้าต่างอยู่)
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && st && !dirty && $('modal').hidden && tab !== 'set' && Date.now() - loadedAt > 30000) send('load', {}, null, true);
+  });
+
+  /* ---------- เริ่ม ---------- */
+  server('getBoot', [], function (b) {
+    boot = b;
+    if (b.logo) { $('logo').src = b.logo; $('logo').hidden = false; $('logo').onerror = function () { this.hidden = true; }; }
+    var s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (s && s.pin) { me = s; ui.role = s.role; ui.name = s.name; tab = s.role === 'admin' ? 'home' : 'mine'; send('load', {}, null, true); }
+    else login();
+  }, true);
+})();
+</script>
+
+</body>
+</html>
